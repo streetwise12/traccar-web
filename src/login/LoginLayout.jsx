@@ -1,7 +1,8 @@
 import { useMediaQuery, Paper } from '@mui/material';
 import { makeStyles } from 'tss-react/mui';
-import { useTheme } from '@mui/material/styles';
+import { useTheme, alpha } from '@mui/material/styles';
 import LogoImage from './LogoImage';
+import loginBackground from '../resources/images/login-background.jpg';
 
 const useStyles = makeStyles()((theme) => ({
   root: {
@@ -12,7 +13,7 @@ const useStyles = makeStyles()((theme) => ({
     display: 'flex',
     justifyContent: 'center',
     alignItems: 'center',
-    background: theme.palette.primary.main,
+    background: `linear-gradient(${alpha(theme.palette.primary.main, 0.55)}, ${alpha(theme.palette.primary.main, 0.75)}), url(${loginBackground}) center / cover no-repeat`,
     paddingBottom: theme.spacing(5),
     width: theme.dimensions.sidebarWidth,
     [theme.breakpoints.down('lg')]: {
@@ -48,7 +49,7 @@ const LoginLayout = ({ children }) => {
     <main className={classes.root}>
       <div className={classes.sidebar}>
         {!useMediaQuery(theme.breakpoints.down('lg')) && (
-          <LogoImage color={theme.palette.secondary.contrastText} />
+          <LogoImage color={theme.palette.secondary.contrastText} onImage />
         )}
       </div>
       <Paper className={classes.paper}>

@@ -28,9 +28,10 @@ export default defineConfig(() => ({
         globPatterns: ['**/*.{js,css,html,ttf,woff,woff2,mp3}'],
       },
       manifest: {
-        short_name: '${title}',
-        name: '${description}',
-        theme_color: '${colorPrimary}',
+        short_name: 'innosoft',
+        name: 'innosoft GPS fleet tracking',
+        theme_color: '#1b2a3a',
+        background_color: '#ffffff',
         icons: [
           {
             src: 'pwa-64x64.png',

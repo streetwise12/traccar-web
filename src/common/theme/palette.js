@@ -1,4 +1,9 @@
-import { grey, green, indigo } from '@mui/material/colors';
+import { grey } from '@mui/material/colors';
+
+const brand = {
+  primary: { light: '#1b2a3a', dark: '#8fa8c0' },
+  secondary: { light: '#d90f1f', dark: '#ff6b76' },
+};
 
 const validatedColor = (color) => (/^#([0-9A-Fa-f]{3}){1,2}$/.test(color) ? color : null);
 
@@ -9,11 +14,11 @@ export default (server, darkMode) => ({
   },
   primary: {
     main:
-      validatedColor(server?.attributes?.colorPrimary) || (darkMode ? indigo[200] : indigo[900]),
+      validatedColor(server?.attributes?.colorPrimary) || (darkMode ? brand.primary.dark : brand.primary.light),
   },
   secondary: {
     main:
-      validatedColor(server?.attributes?.colorSecondary) || (darkMode ? green[200] : green[800]),
+      validatedColor(server?.attributes?.colorSecondary) || (darkMode ? brand.secondary.dark : brand.secondary.light),
   },
   neutral: {
     main: grey[500],

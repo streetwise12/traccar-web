@@ -12,9 +12,24 @@ const useStyles = makeStyles()((theme) => ({
     height: 'auto',
     margin: theme.spacing(2),
   },
+  card: {
+    alignSelf: 'center',
+    background: '#ffffff',
+    borderRadius: theme.spacing(1.5),
+    padding: theme.spacing(1.5, 2),
+    margin: theme.spacing(2),
+    boxShadow: '0 4px 24px rgba(0, 0, 0, 0.35)',
+    display: 'flex',
+  },
+  cardImage: {
+    maxWidth: '240px',
+    maxHeight: '120px',
+    width: 'auto',
+    height: 'auto',
+  },
 }));
 
-const LogoImage = ({ color }) => {
+const LogoImage = ({ color, onImage }) => {
   const theme = useTheme();
   const { classes } = useStyles();
 
@@ -28,6 +43,13 @@ const LogoImage = ({ color }) => {
       return <img className={classes.image} src={logoInverted} alt="" />;
     }
     return <img className={classes.image} src={logo} alt="" />;
+  }
+  if (onImage) {
+    return (
+      <div className={classes.card}>
+        <Logo className={classes.cardImage} style={{ color }} />
+      </div>
+    );
   }
   return <Logo className={classes.image} style={{ color }} />;
 };
