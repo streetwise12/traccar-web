@@ -1,6 +1,5 @@
-import { useMediaQuery, Paper } from '@mui/material';
+import { Paper } from '@mui/material';
 import { makeStyles } from 'tss-react/mui';
-import { useTheme, alpha } from '@mui/material/styles';
 import LogoImage from './LogoImage';
 import loginBackground from '../resources/images/login-background.jpg';
 
@@ -9,29 +8,17 @@ const useStyles = makeStyles()((theme) => ({
     display: 'flex',
     height: '100%',
   },
-  sidebar: {
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
-    background: `linear-gradient(${alpha(theme.palette.primary.main, 0.55)}, ${alpha(theme.palette.primary.main, 0.75)}), url(${loginBackground}) center / cover no-repeat`,
-    paddingBottom: theme.spacing(5),
-    width: theme.dimensions.sidebarWidth,
-    [theme.breakpoints.down('lg')]: {
-      width: theme.dimensions.sidebarWidthTablet,
-    },
-    [theme.breakpoints.down('sm')]: {
-      width: '0px',
-    },
-  },
   paper: {
     display: 'flex',
     flexDirection: 'column',
     justifyContent: 'center',
     alignItems: 'center',
-    flex: 1,
-    boxShadow: '-2px 0px 16px rgba(0, 0, 0, 0.25)',
-    [theme.breakpoints.up('lg')]: {
-      padding: theme.spacing(0, 25, 0, 0),
+    width: '42%',
+    minWidth: theme.spacing(56),
+    overflowY: 'auto',
+    [theme.breakpoints.down('md')]: {
+      width: '100%',
+      minWidth: 0,
     },
   },
   form: {
@@ -39,22 +26,27 @@ const useStyles = makeStyles()((theme) => ({
     padding: theme.spacing(5),
     width: '100%',
   },
+  image: {
+    flex: 1,
+    background: `url(${loginBackground}) center / cover no-repeat`,
+    [theme.breakpoints.down('md')]: {
+      display: 'none',
+    },
+  },
 }));
 
 const LoginLayout = ({ children }) => {
   const { classes } = useStyles();
-  const theme = useTheme();
 
   return (
     <main className={classes.root}>
-      <div className={classes.sidebar}>
-        {!useMediaQuery(theme.breakpoints.down('lg')) && (
-          <LogoImage color={theme.palette.secondary.contrastText} onImage />
-        )}
-      </div>
-      <Paper className={classes.paper}>
-        <form className={classes.form}>{children}</form>
+      <Paper className={classes.paper} square elevation={0}>
+        <form className={classes.form}>
+          <LogoImage />
+          {children}
+        </form>
       </Paper>
+      <div className={classes.image} />
     </main>
   );
 };

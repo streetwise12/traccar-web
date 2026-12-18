@@ -6,11 +6,12 @@ import Logo from '../resources/images/logo.svg?react';
 const useStyles = makeStyles()((theme) => ({
   image: {
     alignSelf: 'center',
-    maxWidth: '240px',
+    maxWidth: '280px',
     maxHeight: '120px',
     width: 'auto',
     height: 'auto',
-    margin: theme.spacing(2),
+    display: 'block',
+    margin: theme.spacing(0, 'auto', 3),
   },
   card: {
     alignSelf: 'center',
