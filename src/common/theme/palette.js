@@ -14,11 +14,13 @@ export default (server, darkMode) => ({
   },
   primary: {
     main:
-      validatedColor(server?.attributes?.colorPrimary) || (darkMode ? brand.primary.dark : brand.primary.light),
+      validatedColor(server?.attributes?.colorPrimary) ||
+      (darkMode ? brand.primary.dark : brand.primary.light),
   },
   secondary: {
     main:
-      validatedColor(server?.attributes?.colorSecondary) || (darkMode ? brand.secondary.dark : brand.secondary.light),
+      validatedColor(server?.attributes?.colorSecondary) ||
+      (darkMode ? brand.secondary.dark : brand.secondary.light),
   },
   neutral: {
     main: grey[500],

@@ -94,7 +94,7 @@ const PoiMap = () => {
         key: 'fill',
         type: 'fill',
         filter: ['==', '$type', 'Polygon'],
-        metadata: { 'traccar:title': t('mapPoiLayer') },
+        metadata: { 'innosoft:title': t('mapPoiLayer') },
         paint: {
           'fill-color': ['coalesce', ['get', 'fill'], theme.palette.geometry.main],
           'fill-opacity': ['coalesce', ['get', 'fill-opacity'], 0.3],
@@ -104,7 +104,7 @@ const PoiMap = () => {
         key: 'point',
         type: 'circle',
         filter: ['!has', 'iconImage'],
-        metadata: { 'traccar:title': t('mapPoiLayer') },
+        metadata: { 'innosoft:title': t('mapPoiLayer') },
         paint: {
           'circle-radius': 5,
           'circle-color': ['coalesce', ['get', 'icon-color'], theme.palette.geometry.main],
@@ -113,7 +113,7 @@ const PoiMap = () => {
       {
         key: 'line',
         type: 'line',
-        metadata: { 'traccar:title': t('mapPoiLayer') },
+        metadata: { 'innosoft:title': t('mapPoiLayer') },
         paint: {
           'line-color': ['coalesce', ['get', 'stroke'], theme.palette.geometry.main],
           'line-width': ['coalesce', ['get', 'stroke-width'], 2],
@@ -124,7 +124,7 @@ const PoiMap = () => {
         key: 'icon',
         type: 'symbol',
         filter: ['has', 'iconImage'],
-        metadata: { 'traccar:title': t('mapPoiLayer') },
+        metadata: { 'innosoft:title': t('mapPoiLayer') },
         layout: {
           'icon-image': ['get', 'iconImage'],
           'icon-size': ['coalesce', ['get', 'icon-scale'], 1],
@@ -134,7 +134,7 @@ const PoiMap = () => {
       {
         key: 'title',
         type: 'symbol',
-        metadata: { 'traccar:title': t('mapPoiLayer') },
+        metadata: { 'innosoft:title': t('mapPoiLayer') },
         layout: {
           'text-field': '{name}',
           'text-variable-anchor': ['bottom'],

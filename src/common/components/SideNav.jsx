@@ -23,6 +23,7 @@ const SideNav = ({ routes }) => {
         ) : (
           <ListItemButton
             disableRipple
+            sx={{ borderRadius: 3, mx: 1.5, my: 0.25 }}
             component={Link}
             key={route.href}
             to={route.href}

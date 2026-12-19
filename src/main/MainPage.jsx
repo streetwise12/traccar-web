@@ -42,10 +42,19 @@ const useStyles = makeStyles()((theme) => ({
   header: {
     pointerEvents: 'auto',
     zIndex: 6,
+    [theme.breakpoints.up('md')]: {
+      borderRadius: '24px 24px 0 0',
+      overflow: 'hidden',
+    },
   },
   footer: {
     pointerEvents: 'auto',
     zIndex: 5,
+    [theme.breakpoints.up('md')]: {
+      borderRadius: '0 0 24px 24px',
+      overflow: 'hidden',
+      boxShadow: theme.shadows[6],
+    },
   },
   middle: {
     flex: 1,
@@ -62,6 +71,7 @@ const useStyles = makeStyles()((theme) => ({
     zIndex: 4,
     display: 'flex',
     minHeight: 0,
+    borderTop: `1px solid ${theme.palette.divider}`,
   },
 }));
 
