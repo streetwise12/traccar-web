@@ -2,20 +2,7 @@ import { Typography } from '@mui/material';
 import { makeStyles } from 'tss-react/mui';
 import { alpha } from '@mui/material/styles';
 import { useTranslation } from './LocalizationProvider';
-import PositionValue from './PositionValue';
-import usePositionAttributes from '../attributes/usePositionAttributes';
-
-const hidden = new Set([
-  'motion',
-  'distance',
-  'totalDistance',
-  'event',
-  'type',
-  'sat',
-  'approximate',
-  'archive',
-  'index',
-]);
+import { formatSensorValue, parseSensors, sensorValue } from '../util/sensors';
 
 const useStyles = makeStyles()((theme) => ({
   title: {
@@ -52,23 +39,13 @@ const useStyles = makeStyles()((theme) => ({
   },
 }));
 
-const SensorGrid = ({ position, exclude = [] }) => {
+const SensorGrid = ({ device, position }) => {
   const { classes } = useStyles();
   const t = useTranslation();
-  const positionAttributes = usePositionAttributes(t);
 
-  const keys = Object.keys(position.attributes || {})
-    .filter((key) => !hidden.has(key) && !exclude.includes(key))
-    .filter((key) => {
-      const value = position.attributes[key];
-      return value !== null && value !== undefined && typeof value !== 'object';
-    })
-    .sort((a, b) => {
-      const known = Number(Boolean(positionAttributes[b])) - Number(Boolean(positionAttributes[a]));
-      return known || a.localeCompare(b, undefined, { numeric: true });
-    });
+  const sensors = parseSensors(device).filter((sensor) => sensor.visible);
 
-  if (!keys.length) {
+  if (!sensors.length) {
     return null;
   }
 
@@ -76,11 +53,11 @@ const SensorGrid = ({ position, exclude = [] }) => {
     <>
       <div className={classes.title}>{t('sensorsTitle')}</div>
       <div className={classes.grid}>
-        {keys.map((key) => (
-          <div key={key} className={classes.tile}>
-            <div className={classes.label}>{positionAttributes[key]?.name || key}</div>
+        {sensors.map((sensor) => (
+          <div key={sensor.id} className={classes.tile} title={sensor.description || undefined}>
+            <div className={classes.label}>{sensor.name || sensor.parameter}</div>
             <Typography component="div" className={classes.value}>
-              <PositionValue position={position} attribute={key} />
+              {formatSensorValue(sensor, sensorValue(sensor, position), t)}
             </Typography>
           </div>
         ))}

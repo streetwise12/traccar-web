@@ -244,7 +244,7 @@ const StatusCard = ({ deviceId, position, onClose, disableActions, desktopPaddin
                       </TableRow>
                     </TableFooter>
                   </Table>
-                  <SensorGrid position={position} exclude={positionItems.split(',')} />
+                  <SensorGrid device={device} position={position} />
                 </CardContent>
               )}
               <CardActions className={classes.actions} disableSpacing>
