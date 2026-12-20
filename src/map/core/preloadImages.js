@@ -8,7 +8,7 @@ import animalSvg from '@material-symbols/svg-600/outlined/pets.svg';
 import bicycleSvg from '@material-symbols/svg-600/outlined/directions_bike.svg';
 import boatSvg from '@material-symbols/svg-600/outlined/sailing.svg';
 import busSvg from '@material-symbols/svg-600/outlined/directions_bus.svg';
-import carSvg from '@material-symbols/svg-600/outlined/directions_car.svg';
+import carSvg from '../../resources/images/vehicles/car.svg';
 import camperSvg from '@material-symbols/svg-600/outlined/rv_hookup.svg';
 import craneSvg from '@material-symbols/svg-600/outlined/precision_manufacturing.svg';
 import defaultSvg from '@material-symbols/svg-600/outlined/location_on.svg';
@@ -24,7 +24,7 @@ import tractorSvg from '@material-symbols/svg-600/outlined/agriculture.svg';
 import trailerSvg from '@material-symbols/svg-600/outlined/auto_towing.svg';
 import trainSvg from '@material-symbols/svg-600/outlined/train.svg';
 import tramSvg from '@material-symbols/svg-600/outlined/tram.svg';
-import truckSvg from '@material-symbols/svg-600/outlined/local_shipping.svg';
+import truckSvg from '../../resources/images/vehicles/truck.svg';
 import vanSvg from '@material-symbols/svg-600/outlined/airport_shuttle.svg';
 
 import warningSvg from '@material-symbols/svg-600/outlined/warning.svg';

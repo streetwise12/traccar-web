@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="31" viewBox="1.5 10 45 29">
+  <defs>
+    <mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="48" height="48">
+      <rect width="48" height="48" fill="#000"/>
+      <rect x="2" y="11" width="28" height="21" rx="2" fill="#fff"/>
+      <path d="M32 16.5 H39 Q40.2 16.5 41 17.5 L45.5 24 Q46 24.8 46 25.7 V32 H32 Z" fill="#fff"/>
+      <path d="M35 19.6 H38.6 L42.2 24.6 H35 Z" fill="#000"/>
+      <circle cx="9" cy="34" r="5.8" fill="#000"/>
+      <circle cx="21" cy="34" r="5.8" fill="#000"/>
+      <circle cx="39" cy="34" r="5.8" fill="#000"/>
+      <circle cx="9" cy="34" r="4.3" fill="#fff"/>
+      <circle cx="21" cy="34" r="4.3" fill="#fff"/>
+      <circle cx="39" cy="34" r="4.3" fill="#fff"/>
+      <circle cx="9" cy="34" r="1.7" fill="#000"/>
+      <circle cx="21" cy="34" r="1.7" fill="#000"/>
+      <circle cx="39" cy="34" r="1.7" fill="#000"/>
+    </mask>
+  </defs>
+  <rect width="48" height="48" fill="#000" mask="url(#m)"/>
+</svg>
