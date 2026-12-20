@@ -683,5 +683,15 @@
     "categoryVan": "Fourgon",
     "categoryScooter": "Scooter",
     "maintenanceStart": "Départ",
-    "maintenancePeriod": "Période"
+    "maintenancePeriod": "Période",
+  "sensorsTitle": "Capteurs",
+  "dashboardTitle": "Tableau de bord",
+  "dashboardTotal": "Total véhicules",
+  "dashboardMoving": "En mouvement",
+  "dashboardStopped": "À l'arrêt",
+  "dashboardOffline": "Hors ligne",
+  "dashboardDistanceToday": "Distance aujourd'hui",
+  "dashboardAlerts": "Alertes (24h)",
+  "dashboardTopDistance": "Véhicules les plus actifs aujourd'hui",
+  "dashboardRecentAlerts": "Alertes récentes"
 }

@@ -683,5 +683,15 @@
     "categoryVan": "Van",
     "categoryScooter": "Scooter",
     "maintenanceStart": "Start",
-    "maintenancePeriod": "Period"
+    "maintenancePeriod": "Period",
+  "sensorsTitle": "Sensors",
+  "dashboardTitle": "Dashboard",
+  "dashboardTotal": "Total vehicles",
+  "dashboardMoving": "Moving",
+  "dashboardStopped": "Stopped",
+  "dashboardOffline": "Offline",
+  "dashboardDistanceToday": "Distance today",
+  "dashboardAlerts": "Alerts (24h)",
+  "dashboardTopDistance": "Top vehicles by distance today",
+  "dashboardRecentAlerts": "Recent alerts"
 }

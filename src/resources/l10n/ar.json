@@ -683,5 +683,15 @@
     "categoryVan": "شاحنة صغيرة",
     "categoryScooter": "سكوتر",
     "maintenanceStart": "بداية",
-    "maintenancePeriod": "فترة"
+    "maintenancePeriod": "فترة",
+  "sensorsTitle": "المستشعرات",
+  "dashboardTitle": "لوحة القيادة",
+  "dashboardTotal": "إجمالي المركبات",
+  "dashboardMoving": "متحركة",
+  "dashboardStopped": "متوقفة",
+  "dashboardOffline": "غير متصلة",
+  "dashboardDistanceToday": "المسافة اليوم",
+  "dashboardAlerts": "التنبيهات (24 ساعة)",
+  "dashboardTopDistance": "أكثر المركبات قطعاً للمسافة اليوم",
+  "dashboardRecentAlerts": "آخر التنبيهات"
 }

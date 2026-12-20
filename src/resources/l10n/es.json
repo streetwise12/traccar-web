@@ -683,5 +683,15 @@
     "categoryVan": "Furgoneta",
     "categoryScooter": "Escúter",
     "maintenanceStart": "Inicio",
-    "maintenancePeriod": "Período"
+    "maintenancePeriod": "Período",
+  "sensorsTitle": "Sensores",
+  "dashboardTitle": "Panel",
+  "dashboardTotal": "Total de vehículos",
+  "dashboardMoving": "En movimiento",
+  "dashboardStopped": "Detenidos",
+  "dashboardOffline": "Sin conexión",
+  "dashboardDistanceToday": "Distancia hoy",
+  "dashboardAlerts": "Alertas (24h)",
+  "dashboardTopDistance": "Vehículos con más distancia hoy",
+  "dashboardRecentAlerts": "Alertas recientes"
 }

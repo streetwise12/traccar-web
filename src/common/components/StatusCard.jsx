@@ -31,6 +31,7 @@ import PendingIcon from '@mui/icons-material/Pending';
 import { useTranslation } from './LocalizationProvider';
 import RemoveDialog from './RemoveDialog';
 import PositionValue from './PositionValue';
+import SensorGrid from './SensorGrid';
 import { useDeviceReadonly, useRestriction } from '../util/permissions';
 import usePositionAttributes from '../attributes/usePositionAttributes';
 import { devicesActions } from '../../store';
@@ -243,6 +244,7 @@ const StatusCard = ({ deviceId, position, onClose, disableActions, desktopPaddin
                       </TableRow>
                     </TableFooter>
                   </Table>
+                  <SensorGrid position={position} exclude={positionItems.split(',')} />
                 </CardContent>
               )}
               <CardActions className={classes.actions} disableSpacing>

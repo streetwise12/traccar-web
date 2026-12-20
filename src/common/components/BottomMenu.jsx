@@ -14,6 +14,7 @@ import {
 import DescriptionIcon from '@mui/icons-material/Description';
 import SettingsIcon from '@mui/icons-material/Settings';
 import MapIcon from '@mui/icons-material/Map';
+import DashboardIcon from '@mui/icons-material/Dashboard';
 import PersonIcon from '@mui/icons-material/Person';
 import ExitToAppIcon from '@mui/icons-material/ExitToApp';
 
@@ -49,6 +50,9 @@ const BottomMenu = () => {
     }
     if (location.pathname === '/') {
       return 'map';
+    }
+    if (location.pathname.startsWith('/dashboard')) {
+      return 'dashboard';
     }
     return null;
   };
@@ -95,6 +99,9 @@ const BottomMenu = () => {
       case 'map':
         navigate('/');
         break;
+      case 'dashboard':
+        navigate('/dashboard');
+        break;
       case 'reports': {
         let id = selectedDeviceId;
         if (id == null) {
@@ -136,6 +143,11 @@ const BottomMenu = () => {
             </Badge>
           }
           value="map"
+        />
+        <BottomNavigationAction
+          label={t('dashboardTitle')}
+          icon={<DashboardIcon />}
+          value="dashboard"
         />
         {!disableReports && (
           <BottomNavigationAction
