@@ -17,7 +17,7 @@ import EditItemView from './components/EditItemView';
 import EditAttributesAccordion from './components/EditAttributesAccordion';
 import EditSensorsAccordion from './components/EditSensorsAccordion';
 import SelectField from '../common/components/SelectField';
-import deviceCategories from '../common/util/deviceCategories';
+import CategoryPicker from '../common/components/CategoryPicker';
 import { useTranslation } from '../common/components/LocalizationProvider';
 import useDeviceAttributes from '../common/attributes/useDeviceAttributes';
 import SettingsMenu from './components/SettingsMenu';
@@ -123,16 +123,9 @@ const DevicePage = () => {
                 onChange={(event) => setItem({ ...item, contact: event.target.value })}
                 label={t('deviceContact')}
               />
-              <SelectField
-                value={item.category || 'default'}
-                onChange={(event) => setItem({ ...item, category: event.target.value })}
-                data={deviceCategories
-                  .map((category) => ({
-                    id: category,
-                    name: t(`category${category.replace(/^\w/, (c) => c.toUpperCase())}`),
-                  }))
-                  .sort((a, b) => a.name.localeCompare(b.name))}
-                label={t('deviceCategory')}
+              <CategoryPicker
+                value={item.category}
+                onChange={(category) => setItem({ ...item, category })}
               />
               <SelectField
                 value={item.calendarId}
