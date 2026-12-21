@@ -69,8 +69,16 @@ const EditSensorsAccordion = ({ item, setItem }) => {
     })();
   }, [item?.id]);
 
-  const update = (list) =>
-    setItem({ ...item, attributes: { ...item.attributes, sensors: serializeSensors(list) } });
+  const update = (list) => {
+    const attributes = { ...item.attributes };
+    const serialized = serializeSensors(list);
+    if (serialized) {
+      attributes.sensors = serialized;
+    } else {
+      delete attributes.sensors;
+    }
+    setItem({ ...item, attributes });
+  };
 
   const change = (id, patch) =>
     update(sensors.map((sensor) => (sensor.id === id ? { ...sensor, ...patch } : sensor)));

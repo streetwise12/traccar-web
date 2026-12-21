@@ -1,7 +1,7 @@
 export const parseSensors = (device) => {
   try {
     const list = JSON.parse(device?.attributes?.sensors || '[]');
-    return Array.isArray(list) ? list : [];
+    return Array.isArray(list) ? list.filter((item) => item && typeof item === 'object') : [];
   } catch {
     return [];
   }
@@ -22,11 +22,25 @@ export const newSensor = () => ({
   description: '',
 });
 
+const numberOr = (value, fallback) => {
+  if (value === '' || value === null || value === undefined) {
+    return fallback;
+  }
+  const number = Number(value);
+  return Number.isNaN(number) ? fallback : number;
+};
+
 export const sensorValue = (sensor, position) => {
   if (!position || !sensor.parameter) {
     return null;
   }
-  const raw = position.attributes?.[sensor.parameter] ?? position[sensor.parameter];
+  const { attributes } = position;
+  let raw;
+  if (attributes && Object.hasOwn(attributes, sensor.parameter)) {
+    raw = attributes[sensor.parameter];
+  } else if (Object.hasOwn(position, sensor.parameter)) {
+    raw = position[sensor.parameter];
+  }
   if (raw === undefined || raw === null || raw === '') {
     return null;
   }
@@ -42,7 +56,7 @@ export const sensorValue = (sensor, position) => {
       if (Number.isNaN(number)) {
         return String(raw);
       }
-      return number * Number(sensor.multiplier ?? 1) + Number(sensor.offset ?? 0);
+      return number * numberOr(sensor.multiplier, 1) + numberOr(sensor.offset, 0);
     }
   }
 };

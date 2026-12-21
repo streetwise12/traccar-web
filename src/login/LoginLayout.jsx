@@ -1,4 +1,4 @@
-import { Paper } from '@mui/material';
+import { Paper, useTheme } from '@mui/material';
 import { makeStyles } from 'tss-react/mui';
 import LogoImage from './LogoImage';
 import loginBackground from '../resources/images/login-background.jpg';
@@ -37,12 +37,13 @@ const useStyles = makeStyles()((theme) => ({
 
 const LoginLayout = ({ children }) => {
   const { classes } = useStyles();
+  const theme = useTheme();
 
   return (
     <main className={classes.root}>
       <Paper className={classes.paper} square elevation={0}>
         <form className={classes.form}>
-          <LogoImage />
+          <LogoImage onImage={theme.palette.mode === 'dark'} />
           {children}
         </form>
       </Paper>

@@ -14,9 +14,17 @@ import NotificationsActiveIcon from '@mui/icons-material/NotificationsActive';
 import BackIcon from '../common/components/BackIcon';
 import { useTranslation } from '../common/components/LocalizationProvider';
 import { useAttributePreference } from '../common/util/preferences';
-import { formatDistance, formatTime } from '../common/util/formatter';
+import { formatAlarm, formatDistance, formatTime } from '../common/util/formatter';
 import { prefixString } from '../common/util/stringUtils';
 import fetchOrThrow from '../common/util/fetchOrThrow';
+
+const alertTypes = new Set([
+  'alarm',
+  'deviceOverspeed',
+  'deviceFuelDrop',
+  'deviceFuelIncrease',
+  'maintenance',
+]);
 
 const useStyles = makeStyles()((theme) => ({
   root: {
@@ -216,13 +224,14 @@ const DashboardPage = () => {
     .sort((a, b) => b.distance - a.distance)
     .slice(0, 6);
   const maxDistance = topDistance[0]?.distance || 1;
-  const recentEvents = [...events]
+  const alerts = events.filter((event) => alertTypes.has(event.type));
+  const recentEvents = [...alerts]
     .sort((a, b) => new Date(b.eventTime) - new Date(a.eventTime))
     .slice(0, 8);
 
   const eventLabel = (event) =>
     event.type === 'alarm' && event.attributes?.alarm
-      ? t(prefixString('alarm', event.attributes.alarm))
+      ? formatAlarm(event.attributes.alarm, t)
       : t(prefixString('event', event.type));
 
   return (
@@ -276,7 +285,7 @@ const DashboardPage = () => {
             classes={classes}
             color="#d90f1f"
             icon={<NotificationsActiveIcon />}
-            value={events.length}
+            value={alerts.length}
             label={t('dashboardAlerts')}
           />
         </div>

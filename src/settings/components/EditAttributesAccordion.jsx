@@ -94,6 +94,7 @@ const EditAttributesAccordion = ({
       'altitudeUnit',
       'volumeUnit',
       'timezone',
+      'sensors',
     ];
     Object.keys(attributes || [])
       .filter((key) => !excludeAttributes.includes(key))
